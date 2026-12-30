@@ -2,20 +2,20 @@ import json, os, re, urllib.request, urllib.parse
 import datetime as dt
 
 FRED_KEY = os.environ.get("FRED_KEY", "")
-ASSETS = ["gold", "nas", "spx", "dow", "dax"]
+ASSETS = ["gold", "dxy", "nas", "spx", "dow", "dax"]
 
 TPL = {
-    "inflation": dict(gold=-1, idx=-1,
+    "inflation": dict(gold=-1, dxy=1, idx=-1,
         up_en="Hotter inflation lifts rate-hike expectations and the dollar, which pressures gold and stocks.",
         down_en="Cooler inflation eases rate-hike fears and weakens the dollar, which supports gold and stocks.",
         up_ar="تضخم أعلى من المتوقع يرفع توقعات رفع الفائدة وقوة الدولار، مما يضغط على الذهب والأسهم.",
         down_ar="تضخم أقل من المتوقع يخفف مخاوف رفع الفائدة ويضعف الدولار، مما يدعم الذهب والأسهم."),
-    "jobs": dict(gold=-1, idx=0,
+    "jobs": dict(gold=-1, dxy=1, idx=0,
         up_en="Strong hiring supports the dollar and yields (negative for gold); the effect on stocks is mixed.",
         down_en="Weak hiring weakens the dollar and raises rate-cut hopes (positive for gold); the effect on stocks is mixed.",
         up_ar="توظيف قوي يدعم الدولار والعوائد (سلبي للذهب)، وتأثيره على الأسهم متباين.",
         down_ar="توظيف ضعيف يضعف الدولار ويزيد آمال خفض الفائدة (إيجابي للذهب)، وتأثيره على الأسهم متباين."),
-    "unemp": dict(gold=1, idx=0,
+    "unemp": dict(gold=1, dxy=-1, idx=0,
         up_en="Rising unemployment signals a softer economy and raises rate-cut hopes, supporting gold; stocks react in a mixed way.",
         down_en="Falling unemployment signals a stronger economy and supports the dollar, pressuring gold; stocks react in a mixed way.",
         up_ar="ارتفاع البطالة يشير إلى اقتصاد أضعف ويزيد آمال خفض الفائدة، مما يدعم الذهب، وردّ فعل الأسهم متباين.",
@@ -99,7 +99,7 @@ def make_bias(t, actual, forecast, tol):
     up = s > 0
     out = {}
     for a in ASSETS:
-        sign = t["gold"] if a == "gold" else t["idx"]
+        sign = t["gold"] if a == "gold" else t["dxy"] if a == "dxy" else t["idx"]
         out[a] = "mixed" if sign == 0 else ("bullish" if (sign > 0) == up else "bearish")
     return s, out, "up" if up else "down"
 
