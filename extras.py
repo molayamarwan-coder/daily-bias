@@ -80,7 +80,7 @@ pre = [i for i, s in enumerate(d["snaps"])
        if dt.datetime.fromisoformat(day + "T" + s["t"] + ":00+00:00") < open_utc]
 d["pre"] = pre[-1] if pre else None
 
-SYM = {"gold": "GC=F", "dxy": "DX-Y.NYB", "nas": "^NDX", "spx": "^GSPC", "dow": "^DJI", "dax": "^GDAXI"}
+SYM = {"gold": "GC=F", "nas": "^NDX", "spx": "^GSPC", "dow": "^DJI", "dax": "^GDAXI"}
 out = {}
 for k, s in SYM.items():
     try:
