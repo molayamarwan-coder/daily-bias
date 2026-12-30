@@ -17,9 +17,6 @@ GENERIC_FEEDS = {
 ASSETS = {
     "gold": {"name": "Gold (XAUUSD)", "query": "gold price", "extra": ["XAUUSD", "gold futures", "gold prices Fed"],
              "keywords": ["gold", "xau", "bullion", "safe haven", "fed ", "yields", "dollar", "inflation", "rate cut", "rate hike"]},
-    "dxy": {"name": "US Dollar Index (DXY)", "query": "US Dollar Index DXY",
-            "extra": ["DXY", "US Dollar Index", "dollar index"],
-            "keywords": ["dxy", "dollar index", "us dollar", "u.s. dollar", "greenback", "dollar strength", "dollar weak"]},
     "nas": {"name": "Nasdaq 100", "query": "Nasdaq 100",
             "keywords": ["nasdaq", "tech", "nvidia", "apple", "microsoft", "amazon", "alphabet", "tesla", "chip", "semiconductor"]},
     "spx": {"name": "S&P 500", "query": "S&P 500",
